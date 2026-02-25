@@ -1,0 +1,32 @@
+[project]
+name = "beat-creator"
+version = "1.0.0"
+description = "Extract drum beats from YouTube videos and convert to MIDI using AI-powered drum transcription"
+requires-python = ">=3.10"
+dependencies = [
+    "yt-dlp>=2024.1.0",
+    "demucs>=4.0.0",
+    "librosa>=0.10.0",
+    "pretty-midi>=0.2.10",
+    "numpy>=1.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[project.scripts]
+beat-creator = "beat_creator:main"
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["beat_creator"]
+
+[tool.uv]
+# lameenc (demucs optional dep for MP3 output) has no Python 3.14 support.
+# We only use demucs WAV output, so lameenc is never called at runtime.
+exclude-dependencies = ["lameenc"]
